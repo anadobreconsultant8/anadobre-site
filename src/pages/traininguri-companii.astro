@@ -255,12 +255,9 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
               <label for="t-goal" class={label}>Ce vrei să rezolve trainingul? *</label>
               <textarea id="t-goal" name="obiectiv" required rows="5" class={`${input} resize-y`}></textarea>
             </div>
-            <div class="flex items-start gap-2.5">
-              <input type="checkbox" id="t-gdpr" name="gdpr" required class="mt-0.5 h-4 w-4 flex-shrink-0 accent-accent-blue" />
-              <label for="t-gdpr" class="text-sm text-text-secondary leading-relaxed">
-                Am citit și înțeleg cum îmi sunt prelucrate datele, conform <a href="/politica-confidentialitate" class="text-primary-light hover:underline">Politicii de confidențialitate</a>. *
-              </label>
-            </div>
+            <p class="text-sm text-text-secondary leading-relaxed">
+              Prin trimiterea formularului, confirmi că ai citit <a href="/politica-confidentialitate" class="text-primary-light hover:underline">politica de confidențialitate</a>.
+            </p>
             <div class="hidden" aria-hidden="true">
               <label for="t-website">Nu completa acest câmp</label>
               <input id="t-website" name="website" tabindex="-1" autocomplete="off" />

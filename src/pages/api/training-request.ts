@@ -34,7 +34,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (body.website) return json({ success: true }, 200);
 
   const get = (key: string) => (typeof body[key] === 'string' ? (body[key] as string).trim().slice(0, 5000) : '');
-  if (REQUIRED.some(key => !get(key)) || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(get('email')) || body.gdpr !== 'on') {
+  if (REQUIRED.some(key => !get(key)) || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(get('email'))) {
     return json({ error: 'Câmpuri lipsă sau invalide' }, 400);
   }
 
