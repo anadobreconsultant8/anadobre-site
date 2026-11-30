@@ -38,6 +38,34 @@ anadobre.com
 0722650689
 hello@anadobre.com`;
 
+const UNSUBSCRIBE = 'mailto:hello@anadobre.com?subject=Dezabonare';
+const FOOTER = [
+  'PFA Dobre N. Ana-Daniela · județul Argeș',
+  'Ai primit acest email pentru că ai completat un formular pe anadobre.com.',
+];
+
+// Aceeași confirmare, în HTML, plus subsolul gri deschis cu dezabonare
+const confirmationHtml = (text: string) => {
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const paragraphs = escaped
+    .split('\n\n')
+    .map(par => `<p style="margin: 0 0 16px;">${par.replace(/\n/g, '<br>')}</p>`)
+    .join('\n');
+  return `<!DOCTYPE html>
+<html lang="ro">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body style="margin: 0; padding: 24px; background: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: #1A1A2E;">
+<div style="max-width: 600px;">
+${paragraphs}
+<p style="margin: 32px 0 0; padding-top: 16px; border-top: 1px solid #E5E7EB; font-size: 12px; line-height: 1.6; color: #9CA3AF;">
+${FOOTER.join('<br>\n')}<br>
+<a href="${UNSUBSCRIBE}" style="color: #9CA3AF; text-decoration: underline;">Dezabonează-te</a>
+</p>
+</div>
+</body>
+</html>`;
+};
+
 async function sendEmail(apiKey: string, email: Record<string, unknown>) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -81,11 +109,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // Confirmarea e secundară: dacă eșuează, cererea a ajuns deja la Ana
     try {
+      const text = confirmationText(safeName(get('name')));
       await sendEmail(apiKey, {
         to: [get('email')],
         reply_to: TO,
         subject: 'Am primit cererea ta de ofertă pentru training',
-        text: confirmationText(safeName(get('name'))),
+        text: `${text}\n\n--\n${FOOTER.join('\n')}\nDezabonează-te: ${UNSUBSCRIBE}`,
+        html: confirmationHtml(text),
+        headers: { 'List-Unsubscribe': `<${UNSUBSCRIBE}>` },
       });
     } catch (error) {
       console.error('[training-request] confirmation error:', error instanceof Error ? error.message : error);
