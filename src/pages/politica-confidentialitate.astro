@@ -98,6 +98,15 @@ import Footer from '../components/Footer.astro';
               </tbody>
             </table>
           </div>
+          <p class="mt-4"><strong>Interesele legitime urmărite.</strong> Acolo unde temeiul este interesul legitim, acesta constă în:</p>
+          <ul class="list-disc pl-5 mt-2 space-y-2">
+            <li>să răspundem persoanelor care ne scriu prin formularul de contact;</li>
+            <li>să analizăm cererile primite, să confirmăm primirea lor, să pregătim oferta și să păstrăm istoricul discuției, fiindcă în B2B decizia se ia adesea la câteva luni distanță;</li>
+            <li>să putem reveni cu o propunere relevantă după completarea mini-auditului;</li>
+            <li>să trimitem clienților existenți informații despre servicii similare.</li>
+          </ul>
+          <p class="mt-3">Te poți opune oricând acestor prelucrări (vezi secțiunea 6).</p>
+          <p class="mt-3"><strong>Decizii automate.</strong> Nu luăm decizii bazate exclusiv pe prelucrare automată, care să producă efecte juridice sau să te afecteze în mod similar semnificativ (art. 22 GDPR). Scorul și raportul din mini-audit sunt generate automat, însă au caracter orientativ și nu îți condiționează accesul la vreun serviciu, ofertă sau preț.</p>
         </section>
 
         <section>
@@ -106,11 +115,12 @@ import Footer from '../components/Footer.astro';
           <ul class="list-disc pl-5 mt-2 space-y-2">
             <li><strong>Altia Tech Dev SRL</strong> (România) — administrează platforma de automatizare (n8n) care primește temporar datele trimise prin formularele de pe site (cu excepția cererilor de ofertă pentru traininguri, transmise direct pe email), înainte de a le direcționa către ActiveCampaign; găzduită pe un server dedicat închiriat de la Hetzner</li>
             <li><strong>ActiveCampaign, LLC</strong> (SUA) — platformă de email marketing și CRM; datele sunt transferate în baza Standard Contractual Clauses (SCC)</li>
-            <li><strong>Resend Inc.</strong> (SUA) — trimitere de emailuri tranzacționale (ex: raportul de mini-audit, cererile de ofertă pentru traininguri); transfer în baza SCC</li>
+            <li><strong>Resend Inc.</strong> (SUA) — trimitere de emailuri tranzacționale (ex: raportul de mini-audit, cererile de ofertă pentru traininguri și confirmarea primirii lor); transfer în baza SCC</li>
             <li><strong>Cloudflare, Inc.</strong> (SUA) — hosting, CDN și securitate; transfer în baza SCC</li>
             <li><strong>Anthropic, PBC</strong> (SUA) — generare automată a raportului personalizat din mini-audit prin API (datele trimise: prenume, companie, industrie, răspunsuri audit, scor — fără date de identificare suplimentare); transfer în baza SCC</li>
             <li><strong>Google LLC</strong> — Google Analytics 4 (statistici site); transfer în baza SCC și Data Processing Amendment</li>
-            <li><strong>Meta Platforms Ireland Ltd.</strong> — Facebook Pixel (remarketing); transfer în baza SCC</li>
+            <li><strong>Meta Platforms Ireland Ltd.</strong> — Facebook Pixel și Conversions API (remarketing și măsurarea campaniilor): identificatori cookie, adresă IP, tip de browser și, la mini-audit, adresa de email în formă hash-uită, doar dacă ai acceptat cookies de marketing; transfer în baza SCC</li>
+            <li><strong>Zoho</strong> (cont în regiunea UE) — găzduirea căsuței de email hello@anadobre.com, unde ajung mesajele și cererile trimise către noi</li>
             <li><strong>SOLO (platformă de contabilitate online, solo.ro)</strong> — găzduită în UE — ținerea contabilității PFA (facturi emise/primite, declarații fiscale); datele din facturile clienților noștri (nume, date de contact, CUI) sunt prelucrate prin această platformă</li>
           </ul>
           <p class="mt-3">Nu vindem și nu transmitem datele tale altor terți în scopuri proprii ale acestora.</p>
@@ -138,7 +148,7 @@ import Footer from '../components/Footer.astro';
             <li><strong>Dreptul la rectificare</strong> — poți solicita corectarea datelor incorecte sau incomplete</li>
             <li><strong>Dreptul la ștergere</strong> („dreptul de a fi uitat") — poți solicita ștergerea datelor, în condițiile prevăzute de GDPR</li>
             <li><strong>Dreptul la restricționarea prelucrării</strong> — în anumite situații, poți solicita limitarea prelucrării datelor tale</li>
-            <li><strong>Dreptul la portabilitate</strong> — poți primi datele furnizate pe bază de consimțământ într-un format structurat, uzual, citibil automat</li>
+            <li><strong>Dreptul la portabilitate</strong> — poți primi datele pe care ni le-ai furnizat, prelucrate automat pe bază de consimțământ sau contract, într-un format structurat, uzual, citibil automat</li>
             <li><strong>Dreptul de opoziție</strong> — te poți opune prelucrărilor bazate pe interes legitim, din motive legate de situația ta particulară</li>
             <li><strong>Dreptul de a retrage consimțământul</strong> — oricând, fără a afecta legalitatea prelucrărilor efectuate anterior</li>
             <li><strong>Dreptul de a depune o plângere</strong> — la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), site: <a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer" class="text-primary-light hover:underline">dataprotection.ro</a></li>

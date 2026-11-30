@@ -341,12 +341,9 @@ import Footer from '../components/Footer.astro';
               <option value="altele">Altele</option>
             </select>
           </div>
-          <div class="flex items-start gap-3">
-            <input type="checkbox" id="gdpr" name="gdpr" required class="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary-light flex-shrink-0" />
-            <label for="gdpr" class="text-sm text-text-secondary">
-              Am citit și înțeleg cum îmi sunt prelucrate datele, conform <a href="/politica-confidentialitate" class="text-primary-light hover:underline">Politicii de confidențialitate</a>. <span class="text-text-tertiary">*</span>
-            </label>
-          </div>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            Prin trimiterea formularului, confirmi că ai luat la cunoștință <a href="/politica-confidentialitate" class="text-primary-light hover:underline">Politica de confidențialitate</a> și <a href="/termeni-si-conditii" class="text-primary-light hover:underline">Termenii și condițiile</a> site-ului.
+          </p>
           <button
             type="submit"
             id="submit-btn"
