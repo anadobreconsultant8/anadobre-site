@@ -1,6 +1,12 @@
 ---
+interface Props {
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+const { ctaHref = '/servicii#formular', ctaLabel = 'Programează o discuție' } = Astro.props;
 const navLinks = [
   { href: '/servicii', label: 'Servicii' },
+  { href: '/traininguri-companii', label: 'Traininguri pentru companii' },
   { href: '/despre', label: 'Despre' },
   { href: '/resurse', label: 'Resurse' },
   { href: '/blog', label: 'Blog' },
@@ -20,7 +26,7 @@ const currentPath = Astro.url.pathname;
         </span>
       </a>
       <!-- Desktop nav -->
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden xl:flex items-center gap-6 whitespace-nowrap">
         {navLinks.map(link => (
           <a
             href={link.href}
@@ -32,16 +38,16 @@ const currentPath = Astro.url.pathname;
           </a>
         ))}
         <a
-          href="/servicii#formular"
+          href={ctaHref}
           class="bg-accent hover:bg-accent-hover text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all hover:-translate-y-px hover:shadow-md"
         >
-          Programează o discuție
+          {ctaLabel}
         </a>
       </div>
       <!-- Mobile hamburger -->
       <button
         id="menu-toggle"
-        class="md:hidden p-2 text-blue-200 hover:text-white"
+        class="xl:hidden p-2 text-blue-200 hover:text-white"
         aria-label="Meniu"
         aria-expanded="false"
       >
@@ -55,7 +61,7 @@ const currentPath = Astro.url.pathname;
     </nav>
   </div>
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-primary-darkest">
+  <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-primary-darkest">
     <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
       {navLinks.map(link => (
         <a
@@ -66,10 +72,10 @@ const currentPath = Astro.url.pathname;
         </a>
       ))}
       <a
-        href="/servicii#formular"
+        href={ctaHref}
         class="bg-accent hover:bg-accent-hover text-white text-sm font-semibold px-5 py-3 rounded-lg text-center mt-2 transition-colors"
       >
-        Programează o discuție
+        {ctaLabel}
       </a>
     </div>
   </div>
@@ -89,6 +95,11 @@ const currentPath = Astro.url.pathname;
     closeIcon?.classList.toggle('hidden');
     toggle.setAttribute('aria-expanded', String(!isOpen));
   });
+
+  // Închide meniul mobil la click pe link (ex. ancore în aceeași pagină)
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (!menu.classList.contains('hidden')) toggle?.click();
+  }));
 
   // Scroll shadow
   window.addEventListener('scroll', () => {
