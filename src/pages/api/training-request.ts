@@ -4,19 +4,27 @@ import type { APIRoute } from 'astro';
 const TO = 'hello@anadobre.com';
 const FROM = 'Ana Dobre <hello@anadobre.com>';
 
+// Tipurile de training acceptate (aceleași valori ca în formularul din /traininguri-companii)
+const TRAINING_TYPES: Record<string, string> = {
+  ai_literacy: 'Alfabetizare AI (AI Literacy)',
+  ai_marketing: 'AI și automatizări în marketing și vânzări',
+  undecided: 'Ambele / nu este încă sigur(ă)',
+};
+
 const FIELDS: [key: string, label: string][] = [
+  ['training_type', 'Tip de training'],
   ['name', 'Nume și prenume'],
   ['companie', 'Compania'],
   ['email', 'Email'],
   ['telefon', 'Telefon'],
   ['rol', 'Rol în firmă'],
   ['participanti', 'Participanți'],
-  ['echipe', 'Echipe'],
+  ['echipe', 'Departamente'],
   ['format', 'Format preferat'],
   ['instrumente', 'Instrumente AI folosite acum'],
-  ['obiectiv', 'Ce vrea să rezolve trainingul'],
+  ['obiectiv', 'Ce ar vrea să învețe echipa / situații de abordat'],
 ];
-const REQUIRED = ['name', 'companie', 'email', 'obiectiv'];
+const REQUIRED = ['training_type', 'name', 'companie', 'email', 'obiectiv'];
 
 // Numele e scris de vizitator și ajunge la adresa completată de el: acceptăm
 // doar ceva ce arată a nume, ca formularul să nu poată trimite spam altora.
@@ -91,7 +99,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (body.website) return json({ success: true }, 200);
 
   const get = (key: string) => (typeof body[key] === 'string' ? (body[key] as string).trim().slice(0, 5000) : '');
-  if (REQUIRED.some(key => !get(key)) || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(get('email'))) {
+  if (
+    REQUIRED.some(key => !get(key)) ||
+    !Object.hasOwn(TRAINING_TYPES, get('training_type')) ||
+    !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(get('email'))
+  ) {
     return json({ error: 'Câmpuri lipsă sau invalide' }, 400);
   }
 
@@ -103,8 +115,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
     await sendEmail(apiKey, {
       to: [TO],
       reply_to: get('email'), // Reply merge direct către cel care a cerut oferta
-      subject: `Cerere ofertă training - ${get('companie').replace(/\s+/g, ' ').slice(0, 100)}`,
-      text: FIELDS.map(([key, label]) => `${label}: ${get(key) || '-'}`).join('\n\n'),
+      subject: `Cerere ofertă training (${TRAINING_TYPES[get('training_type')]}) - ${get('companie').replace(/\s+/g, ' ').slice(0, 100)}`,
+      text: FIELDS.map(([key, label]) => {
+        const value = key === 'training_type' ? TRAINING_TYPES[get(key)] : get(key);
+        return `${label}: ${value || '-'}`;
+      }).join('\n\n'),
     });
 
     // Confirmarea e secundară: dacă eșuează, cererea a ajuns deja la Ana

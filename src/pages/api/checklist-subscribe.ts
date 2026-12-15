@@ -14,7 +14,7 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    // Push spre n8n — fire & forget
+    // Push spre n8n - fire & forget
     fetch(N8N_WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

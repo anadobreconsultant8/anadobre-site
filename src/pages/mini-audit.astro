@@ -377,7 +377,7 @@ import Footer from '../components/Footer.astro';
     // Pixel (se execută doar dacă fbevents.js e deja încărcat)
     (window as any).fbq?.('track', eventName, customData, { eventID: eventId });
 
-    // CAPI (server-side) — doar cu acord de marketing
+    // CAPI (server-side) - doar cu acord de marketing
     fetch('/api/meta-capi', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

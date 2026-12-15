@@ -41,7 +41,7 @@ const GA4_ID = 'G-0JCZRVSBJV';
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="msvalidate.01" content="A353177426BCAF890410D467283312CC" />
 
-  <!-- ═══ Google Consent Mode v2 — TREBUIE să fie primul script ═══ -->
+  <!-- ═══ Google Consent Mode v2 - TREBUIE să fie primul script ═══ -->
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -77,7 +77,7 @@ const GA4_ID = 'G-0JCZRVSBJV';
   </script>
   <!-- ════════════════════════════════════════════════════════════════ -->
 
-  <!-- ═══ Facebook Pixel stub — coadă fără să încarce fbevents.js ═══ -->
+  <!-- ═══ Facebook Pixel stub - coadă fără să încarce fbevents.js ═══ -->
   <script is:inline>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){
     n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -106,8 +106,8 @@ const GA4_ID = 'G-0JCZRVSBJV';
         "name": "Ana Dobre",
         "url": "https://anadobre.com",
         "image": "https://anadobre.com/ana-dobre-new.jpg",
-        "jobTitle": "Consultant Marketing Automation",
-        "description": "15+ ani de marketing digital, cu focus pe automatizări de marketing și vânzări, CRM, lead management și sisteme integrate.",
+        "jobTitle": "CMO Companero.ro, consultant în automatizări de marketing și vânzări, formator",
+        "description": "Marketing digital din 2009, automatizări de marketing și vânzări din 2022, CMO la Companero.ro și formator autorizat din 2014. Consultanță în automatizări și traininguri AI pentru companii.",
         "sameAs": [
           "https://www.linkedin.com/in/anadobreconsultant/"
         ],
@@ -119,13 +119,22 @@ const GA4_ID = 'G-0JCZRVSBJV';
           "n8n",
           "Email Marketing",
           "Digital Marketing Strategy",
-          "Sales Funnels"
+          "Sales Funnels",
+          "AI Literacy",
+          "Generative AI"
         ],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "PFA Dobre N. Ana-Daniela",
-          "url": "https://anadobre.com"
-        },
+        "worksFor": [
+          {
+            "@type": "Organization",
+            "name": "PFA Dobre N. Ana-Daniela",
+            "url": "https://anadobre.com"
+          },
+          {
+            "@type": "Organization",
+            "name": "Companero",
+            "url": "https://companero.ro/"
+          }
+        ],
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer service",
@@ -141,7 +150,7 @@ const GA4_ID = 'G-0JCZRVSBJV';
   <slot />
   <CookieConsent />
 
-  <!-- ═══ WebMCP — tool-uri pentru agenți AI ═══ -->
+  <!-- ═══ WebMCP - tool-uri pentru agenți AI ═══ -->
   <script is:inline>
   if (typeof navigator !== 'undefined' && navigator.modelContext) {
     const ac = new AbortController();

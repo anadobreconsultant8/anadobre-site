@@ -110,7 +110,7 @@ export async function generatePDF(data: PDFData): Promise<string> {
   y = wtext('Raport de Maturitate în Automatizări Marketing & Vânzări', mL, y, 13, navy, true, cW);
   y += 3;
   const today = new Date().toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
-  y = wtext(`Pregătit pentru ${data.prenume} — ${data.companie}  ·  ${today}`, mL, y, 9, gray, false, cW);
+  y = wtext(`Pregătit pentru ${data.prenume} - ${data.companie}  ·  ${today}`, mL, y, 9, gray, false, cW);
   y += 4;
   hline(y); y += 5;
 

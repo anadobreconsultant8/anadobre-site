@@ -4,8 +4,8 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 ---
 <Layout
-  title="Contact - Ana Dobre | Automatizări Marketing & Vânzări"
-  description="Contactează-mă pentru orice întrebare. Cea mai rapidă cale: completează formularul de pe pagina de servicii."
+  title="Contact - Ana Dobre"
+  description="Contact pentru consultanță în marketing și automatizări sau pentru traininguri AI destinate echipelor din companii."
 >
   <Navbar />
 
@@ -13,10 +13,29 @@ import Footer from '../components/Footer.astro';
   <section class="py-16 md:py-20 bg-white">
     <div class="max-w-4xl mx-auto px-6">
       <h1 class="font-display text-4xl md:text-5xl font-bold text-primary mb-4">Contact</h1>
-      <p class="text-lg text-text-secondary leading-relaxed max-w-xl">
-        Cea mai rapidă cale: completează <a href="/servicii#formular" class="text-primary-light hover:text-primary underline underline-offset-2 transition-colors">formularul de pe pagina de servicii</a>.<br />
-        Pentru orice altceva, scrie-mi direct.
+      <p class="text-lg text-text-secondary leading-relaxed max-w-2xl mb-10">
+        Dacă vrei să discutăm despre un proiect de automatizare sau despre un training pentru echipa ta, alege mai jos varianta potrivită. Pentru alte întrebări îmi poți scrie direct.
       </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 bg-bg-secondary rounded-xl border border-border flex flex-col">
+          <h2 class="font-sans text-lg font-semibold text-primary mb-3">Consultanță în marketing și automatizări</h2>
+          <p class="text-sm text-text-secondary leading-relaxed mb-5 flex-1">
+            Formularul detaliat de pe pagina de servicii îmi permite să înțeleg contextul înainte de discuție.
+          </p>
+          <a href="/servicii#formular" class="bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-3 rounded-lg transition-all hover:-translate-y-px hover:shadow-md inline-block text-sm text-center self-start">
+            Discutăm despre un proiect →
+          </a>
+        </div>
+        <div class="p-6 bg-bg-secondary rounded-xl border border-border flex flex-col">
+          <h2 class="font-sans text-lg font-semibold text-primary mb-3">Traininguri AI pentru companii</h2>
+          <p class="text-sm text-text-secondary leading-relaxed mb-5 flex-1">
+            Alfabetizare AI pentru angajați și manageri sau AI și automatizări pentru echipele de marketing și vânzări.
+          </p>
+          <a href="/traininguri-companii#oferta" class="bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-3 rounded-lg transition-all hover:-translate-y-px hover:shadow-md inline-block text-sm text-center self-start">
+            Cere o ofertă de training →
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -57,14 +76,6 @@ import Footer from '../components/Footer.astro';
             </div>
           </div>
 
-          <div class="mt-10 p-6 bg-bg-secondary rounded-xl border border-border">
-            <p class="text-sm text-text-secondary leading-relaxed mb-4">
-              Dacă vrei să discutăm despre o colaborare, cea mai eficientă cale este formularul detaliat de pe pagina de servicii - îmi permite să înțeleg contextul înainte de discuție.
-            </p>
-            <a href="/servicii#formular" class="bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2.5 rounded-lg transition-all hover:-translate-y-px hover:shadow-md inline-block text-sm">
-              Completează formularul de servicii →
-            </a>
-          </div>
         </div>
 
         <!-- Right - simple form -->

@@ -3,26 +3,46 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
-const topics = [
-  { title: 'AI în marketing', body: 'Idei și texte de conținut, campanii adaptate pe canale, research pe piață și concurență, analiza feedbackului de la clienți.' },
-  { title: 'AI în vânzări și relația cu clienții', body: 'Pregătirea întâlnirilor, oferte, emailuri de follow-up, răspunsuri la întrebările frecvente ale clienților.' },
-  { title: 'Automatizări de marketing', body: 'Unde se leagă AI de CRM, de email și de formularele de pe site, ca lead-urile să nu mai rămână fără răspuns zile întregi.' },
-  { title: 'Instrumentele pe care le aveți deja', body: 'Gemini în Google Workspace, Copilot în Microsoft 365, ChatGPT sau Claude (fără abonamente noi doar pentru training).' },
-  { title: 'Reguli de folosire', body: 'Ce date nu intră în AI (GDPR), ce se verifică înainte de trimitere și cine răspunde de ce.' },
+// Tipurile de training din formular. Aceleași valori sunt validate în /api/training-request.
+const trainingTypes = [
+  { value: 'ai_literacy', label: 'Alfabetizare AI (AI Literacy)' },
+  { value: 'ai_marketing', label: 'AI și automatizări în marketing și vânzări' },
+  { value: 'undecided', label: 'Ambele / nu sunt încă sigur(ă)' },
+];
+
+const literacyTopics = [
+  { title: 'Ce este AI generativă', body: 'Cum funcționează, ce poate face, unde poate greși și de ce rezultatele au nevoie de verificare.' },
+  { title: 'Cum lucrăm cu AI', body: 'Formularea cererilor (prompturi), context, instrucțiuni, exemple și îmbunătățirea răspunsurilor.' },
+  { title: 'Exemple din activitatea de zi cu zi', body: 'Redactare și revizuire, sinteză de informații, pregătirea întâlnirilor, organizarea ideilor și alte sarcini relevante pentru departamentele participante.' },
+  { title: 'Verificarea rezultatelor', body: 'Identificarea erorilor, verificarea surselor și a cifrelor, păstrarea controlului asupra deciziilor și documentelor finale.' },
+  { title: 'Date personale și informații confidențiale', body: 'Ce informații pot fi folosite și în ce condiții, drepturi de autor, conturi și instrumente aprobate de companie.' },
+  { title: 'Utilizarea responsabilă a AI', body: 'Aspecte relevante din AI Act și GDPR și legătura cu regulile interne de utilizare a AI.' },
+];
+
+const literacyExercises = [
+  { team: 'HR', body: 'formularea unui anunț intern sau sintetizarea unui material de onboarding, pornind de la exemple fictive;' },
+  { team: 'Financiar / administrativ', body: 'structurarea unui raport ori sintetizarea unui document neconfidențial și verificarea concluziilor (fără delegarea deciziilor financiare);' },
+  { team: 'Achiziții', body: 'construirea unei liste de criterii pentru compararea unor oferte fictive;' },
+  { team: 'Vânzări / management', body: 'pregătirea unei întâlniri, a unui draft de email sau a unei agende.' },
+];
+
+const marketingTopics = [
+  { title: 'AI în marketing', body: 'Documentare, analiză de piață și concurență, conținut, campanii, feedback de la clienți.' },
+  { title: 'AI în vânzări și relația cu clienții', body: 'Pregătirea întâlnirilor, redactare și adaptare de oferte și emailuri, follow-up.' },
+  { title: 'Automatizări de marketing', body: 'Exemple de legături între CRM, formulare, emailuri și fluxuri de gestionare a lead-urilor.' },
+  { title: 'Verificare și utilizare responsabilă', body: 'Verificarea rezultatelor și utilizarea responsabilă a informațiilor.' },
+];
+
+const marketingOutcomes = [
+  'o bibliotecă de prompturi a echipei, pe care o completați în timp;',
+  'exemple de fluxuri de lucru cu AI, construite în exercițiile din training.',
 ];
 
 const steps = [
-  { title: 'Discuție de 30 de minute', body: ' cu tine sau cu managerul echipei: ce vreți să rezolve trainingul, ce departamente participă, ce instrumente folosiți.' },
-  { title: 'Chestionar pentru echipă', body: ', ca să știu nivelul actual și sarcinile care le iau cel mai mult timp.' },
-  { title: 'Materiale pe cazurile firmei', body: ': exercițiile se fac pe 3-5 situații reale, cu datele anonimizate.' },
-  { title: 'Trainingul', body: ', fizic la sediu sau online, plus (opțional) o sesiune de follow-up după aproximativ o lună, când echipa a apucat să aplice.' },
-];
-
-const outcomes = [
-  'fluxuri de lucru cu AI pe sarcinile fiecărui departament;',
-  'o bibliotecă de prompturi a echipei, pe care o completați în timp;',
-  'reguli de folosire scrise, adaptate firmei;',
-  'materialele trainingului și un certificat de participare pentru fiecare cursant.',
+  { title: 'Discuție de aproximativ 30 de minute', body: ' despre obiectivele companiei, departamente, nivelul de familiaritate cu AI, instrumentele disponibile și regulile interne.' },
+  { title: 'Chestionar scurt pentru participanți', body: ', dacă este util, ca să adaptez nivelul și exemplele.' },
+  { title: 'Programa, formatul, durata și exercițiile', body: ' le stabilim împreună. Lucrăm cu date fictive, anonimizate adecvat sau aprobate explicit de companie pentru acest scop.' },
+  { title: 'Trainingul', body: ' se desfășoară online sau la sediul companiei. Putem stabili separat o sesiune ulterioară pentru întrebări și exemple apărute după aplicarea celor învățate.' },
 ];
 
 const prices = [
@@ -30,22 +50,40 @@ const prices = [
   { title: 'Training online', body: '2 sesiuni a câte 3 ore, pentru o grupă de până la 15 persoane', price: '900–1.500 EUR', min: '900', max: '1500' },
 ];
 
+const departments = ['HR', 'Financiar', 'Administrativ', 'Achiziții', 'Operațional', 'Marketing', 'Vânzări', 'Customer service', 'Management', 'Alte departamente / echipe mixte'];
+const tools = ['Nu folosim încă AI', 'ChatGPT', 'Claude', 'Gemini', 'Microsoft Copilot', 'Altele / Nu știu'];
+
 const faqs = [
-  { q: 'Participanții primesc un certificat?', a: 'Da, fiecare participant primește un certificat de participare. Deocamdată, cursurile nu sunt autorizate cu recunoaștere națională.' },
-  { q: 'Lucrezi și cu firme din afara Bucureștiului?', a: 'Da, online sau la sediul firmei (cu costuri de deplasare adăugate).' },
-  { q: 'Ce trebuie să avem pregătit?', a: 'Conturile de lucru pentru instrumentele AI pe care le folosiți (de business, nu personale) și 3-5 sarcini sau documente pe care vreți să le lucrăm. Restul stabilim în discuția de 30 de minute.' },
+  { q: 'Trainingul de alfabetizare AI este potrivit și pentru angajați care nu au folosit niciodată AI?', a: 'Da. Nivelul de pregătire se stabilește înainte de training, iar exemplele se adaptează participanților. Nu sunt necesare cunoștințe de programare.' },
+  { q: 'Putem organiza trainingul pentru mai multe departamente?', a: 'Da, putem discuta un program comun sau sesiuni adaptate unor departamente, în funcție de obiectivele și nivelul participanților.' },
+  { q: 'Ce instrumente AI folosim?', a: 'Exercițiile sunt gândite în principal pentru ChatGPT și Claude. Stabilim înainte ce instrumente și conturi sunt disponibile și permise în companie. Dacă organizația utilizează exclusiv o altă platformă, discutăm în prealabil ce format este potrivit.' },
+  { q: 'Trebuie să avem deja conturi sau o politică internă de utilizare a AI?', a: 'Nu este nevoie să aveți toate acestea înainte de discuția inițială. Stabilim ce este necesar pentru exerciții și ținem cont de regulile companiei. Nu utilizăm conturi personale pentru informații de serviciu în lipsa autorizării și a condițiilor adecvate.' },
+  { q: 'Trainingul asigură conformitatea cu AI Act?', a: 'Un training poate contribui la măsurile de alfabetizare AI ale companiei, dar nu asigură singur conformitatea cu regulamentul. Nu există obligația generală de a urma un anumit curs extern sau de a obține un anumit certificat.' },
+  { q: 'Participanții primesc un certificat?', a: 'Da, fiecare participant primește un certificat de participare. Acesta nu este o certificare autorizată, nu reprezintă o calificare cu recunoaștere națională și nici o certificare a conformității cu AI Act.' },
+  { q: 'Ce trebuie să avem pregătit?', a: 'Câteva sarcini sau situații pe care vreți să le lucrăm în training. Instrumentele, conturile și datele pe care le putem folosi le stabilim în discuția de 30 de minute.' },
+  { q: 'Lucrezi și cu firme din afara Bucureștiului?', a: 'Da, online sau la sediul companiei, cu costuri de deplasare stabilite în ofertă.' },
 ];
 
 const url = 'https://anadobre.com/traininguri-companii';
-const pageDescription = 'Training personalizat de AI și automatizări pentru echipele de marketing, vânzări și customer service, pe procesele firmei tale. Fizic la sediu sau online.';
+const pageTitle = 'Traininguri AI pentru companii - Alfabetizare AI | Ana Dobre';
+const pageDescription = 'Traininguri de alfabetizare AI (AI Literacy) pentru angajați și manageri și de AI și automatizări în marketing și vânzări, adaptate echipei.';
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Service',
+      '@id': `${url}#alfabetizare-ai`,
+      name: 'Training de alfabetizare AI (AI Literacy) pentru angajați și manageri',
+      description: 'Training de alfabetizare AI pentru angajați și manageri din diverse departamente: ce este AI generativă, cum se folosește la serviciu, verificarea rezultatelor și protecția informațiilor.',
+      provider: { '@id': 'https://anadobre.com/#person' },
+      areaServed: { '@type': 'Country', name: 'Romania' },
+      url: `${url}#alfabetizare-ai`,
+    },
+    {
+      '@type': 'Service',
       '@id': `${url}#training`,
-      name: 'Training AI și automatizări de marketing pentru companii',
-      description: pageDescription,
+      name: 'Training AI și automatizări în marketing și vânzări',
+      description: 'Training de AI și automatizări pentru echipele de marketing și vânzări, pe exemple din activitatea companiei.',
       provider: { '@id': 'https://anadobre.com/#person' },
       areaServed: { '@type': 'Country', name: 'Romania' },
       offers: prices.map(p => ({
@@ -53,7 +91,7 @@ const schema = {
         name: p.title,
         priceSpecification: { '@type': 'PriceSpecification', minPrice: p.min, maxPrice: p.max, priceCurrency: 'EUR' },
       })),
-      url,
+      url: `${url}#ai-marketing`,
     },
     { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     {
@@ -67,64 +105,129 @@ const schema = {
 };
 
 const h2 = 'font-display text-3xl md:text-4xl text-primary';
+const h3 = 'text-xl font-semibold text-primary mb-4';
 const label = 'block text-sm font-semibold text-text-primary mb-1.5';
 const input = 'w-full px-4 py-3 bg-white border border-border rounded-lg text-sm focus:outline-none focus:border-primary-light focus:ring-1 focus:ring-primary-light transition-colors';
 const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-px hover:shadow-lg inline-block';
+const link = 'text-accent-blue font-semibold underline underline-offset-4 hover:text-primary transition-colors';
 ---
-<Layout title="Traininguri AI și automatizări pentru companii | Ana Dobre" description={pageDescription}>
+<Layout title={pageTitle} description={pageDescription}>
   <Navbar ctaHref="#oferta" ctaLabel="Cere o ofertă" />
 
   <main>
     <!-- HERO -->
     <section class="py-20 md:py-28 bg-primary-darkest text-white">
       <div class="max-w-6xl mx-auto px-6">
-        <p class="text-accent-warm text-sm font-semibold uppercase tracking-widest mb-5">Training pentru echipe din companii</p>
-        <h1 class="font-display text-4xl md:text-6xl leading-tight mb-6 max-w-3xl">
-          AI și automatizări de marketing, pe sarcinile reale ale echipei tale
+        <p class="text-accent-warm text-sm font-semibold uppercase tracking-widest mb-5">Traininguri pentru echipe din companii</p>
+        <h1 class="font-display text-4xl md:text-6xl leading-tight mb-5 max-w-3xl">
+          Traininguri AI pentru companii
         </h1>
-        <p class="text-lg md:text-xl text-blue-100 leading-relaxed max-w-2xl mb-9">
-          Training personalizat pentru echipele de marketing (și nu numai - vânzări, customer service, management), construit pe procesele, documentele și instrumentele pe care firma ta le folosește deja.
+        <p class="text-xl md:text-2xl text-white leading-snug max-w-3xl mb-6">
+          Alfabetizare AI pentru angajați. AI și automatizări pentru echipele de marketing și vânzări.
+        </p>
+        <p class="text-lg text-blue-100 leading-relaxed max-w-2xl mb-9">
+          Dacă o parte dintre colegii tăi folosesc deja AI, iar alții nu știu încă de unde să înceapă, un training poate fi o modalitate bună de a aduce echipa la un nivel comun de înțelegere. Propun două tipuri de training, adaptate activității participanților și instrumentelor pe care compania le folosește sau intenționează să le folosească.
         </p>
         <div class="flex flex-col sm:flex-row sm:items-center gap-6">
-          <a href="#oferta" class={`${cta} text-center`}>Cere o ofertă</a>
-          <a href="#preturi" class="text-white underline underline-offset-4 hover:text-blue-200 transition-colors text-center">Vezi prețurile orientative</a>
+          <a href="#oferta" class={`${cta} text-center`} data-training-cta data-source="hero">Cere o ofertă</a>
+          <a href="#programe-training" class="text-white underline underline-offset-4 hover:text-blue-200 transition-colors text-center">Vezi programele de training</a>
         </div>
         <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-10 gap-y-2 mt-12 text-sm text-blue-200">
-          <li>Fizic la sediu sau online</li>
-          <li>Grupe de până la 15 persoane</li>
-          <li>Personalizat după o discuție de 30 de minute</li>
+          <li>Fizic la sediul companiei sau online</li>
+          <li>Conținut adaptat participanților</li>
+          <li>Discuție inițială pentru stabilirea tematicii</li>
         </ul>
       </div>
     </section>
 
-    <!-- SITUATIA -->
-    <section class="py-20 md:py-24 bg-bg-secondary">
-      <div class="max-w-3xl mx-auto px-6">
-        <h2 class={`${h2} mb-8`}>Echipa ta folosește deja AI. Întrebarea este cum.</h2>
-        <div class="space-y-6 text-lg text-text-secondary leading-relaxed">
-          <p>
-            Ai o firmă cu vânzare consultativă - de exemplu o clinică, o academie sau un centru de training, un hotel, o firmă de avocatură, un distribuitor de echipamente sau o firmă de servicii B2B. Adică genul de business unde clientul cere o ofertă, compară și se decide după câteva zile sau săptămâni, iar marketingul și vânzările lucrează mult cu texte, emailuri și follow-up.
-          </p>
-          <p>
-            Colegii tăi folosesc deja ChatGPT, Gemini sau Copilot, fiecare cum s-a priceput. Unii îl folosesc pentru orice, fără să verifice ce iese (și uneori cu datele clienților puse direct în chat); alții îl ocolesc complet, că „nu e momentul acum”. Ambele variante te costă: timp pierdut, texte generice, implicit clienți care nu se regăsesc în ce le trimiți.
-          </p>
-          <p class="font-semibold text-primary">
-            AI și automatizările se integrează treptat, cu verificare - și doar acolo unde rezolvă probleme reale ale echipei. Asta lucrăm în training.
-          </p>
+    <!-- SELECTOR PROGRAME -->
+    <section id="programe-training" class="py-20 md:py-24 bg-bg-secondary scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class={`${h2} mb-10`}>Ce tip de training este potrivit pentru echipa ta?</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl border-t-4 border-accent-blue p-8 flex flex-col">
+            <h3 class={h3}>Alfabetizare AI (AI Literacy)</h3>
+            <p class="text-text-secondary leading-relaxed mb-6 flex-1">
+              Pentru angajați și manageri din diverse departamente care vor să înțeleagă ce este AI generativă, cum o pot utiliza la serviciu și la ce trebuie să fie atenți. Potrivit și celor care nu au folosit până acum astfel de instrumente.
+            </p>
+            <a href="#alfabetizare-ai" class={link}>Detalii despre alfabetizarea AI</a>
+          </div>
+          <div class="bg-white rounded-xl border-t-4 border-accent-blue p-8 flex flex-col">
+            <h3 class={h3}>AI și automatizări în marketing și vânzări</h3>
+            <p class="text-text-secondary leading-relaxed mb-6 flex-1">
+              Pentru echipe care vor să aplice AI în cercetare, conținut, campanii, ofertare, comunicare cu clienții și să identifice activități care merită automatizate.
+            </p>
+            <a href="#ai-marketing" class={link}>Detalii despre AI în marketing</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTINUT -->
-    <section id="continut" class="py-20 md:py-24 bg-white scroll-mt-16">
+    <!-- PROGRAM A: ALFABETIZARE AI -->
+    <section id="alfabetizare-ai" class="py-20 md:py-24 bg-white scroll-mt-16">
       <div class="max-w-6xl mx-auto px-6">
-        <h2 class={`${h2} mb-4`}>Pe ce lucrăm în training?</h2>
-        <p class="text-lg text-text-secondary leading-relaxed max-w-2xl mb-10">
-          Programul îl stabilim împreună, după nevoile echipei. De obicei, intră câteva dintre temele de mai jos.
-        </p>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {topics.map(t => (
+        <p class="text-accent-blue text-sm font-semibold uppercase tracking-widest mb-3">Programul 1</p>
+        <h2 class={`${h2} mb-6`}>Alfabetizare AI pentru angajați și manageri</h2>
+        <div class="space-y-5 text-lg text-text-secondary leading-relaxed max-w-3xl mb-12">
+          <p>
+            Unii angajați au început să folosească AI pentru a scrie un email, a sintetiza un document sau a se documenta înaintea unei întâlniri. Alții nu au încercat încă. În ambele situații, merită să înțeleagă cum funcționează aceste instrumente, ce rezultate pot obține cu ele și ce informații pot folosi în siguranță, în funcție de regulile companiei.
+          </p>
+          <p>
+            Trainingul este gândit pentru echipe din diverse departamente, inclusiv HR, financiar, administrativ, achiziții, vânzări sau marketing. Nu presupune cunoștințe de programare. Tematica și exercițiile se stabilesc împreună, în funcție de activitățile și experiența participanților.
+          </p>
+        </div>
+
+        <h3 class="text-2xl font-semibold text-primary mb-6">Ce propun să abordăm în training</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          {literacyTopics.map(t => (
             <div class="bg-bg-secondary rounded-xl p-7">
+              <h4 class="text-lg font-semibold text-accent-blue mb-3 leading-snug">{t.title}</h4>
+              <p class="text-text-secondary leading-relaxed">{t.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 mb-14">
+          <div>
+            <h3 class="text-2xl font-semibold text-primary mb-5">Exemple de exerciții</h3>
+            <ul class="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed marker:text-accent-blue">
+              {literacyExercises.map(e => <li><strong class="text-primary font-semibold">{e.team}:</strong> {e.body}</li>)}
+            </ul>
+            <p class="text-sm text-text-secondary leading-relaxed mt-5">
+              Sunt exemple propuse, pe care le adaptăm activității echipei. În exerciții nu folosim date reale despre candidați, angajați, clienți sau furnizori.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold text-primary mb-5">Ce îmi propun să obțină participanții</h3>
+            <p class="text-text-secondary leading-relaxed">
+              La finalul trainingului, obiectivul este ca participanții să înțeleagă mai bine posibilitățile și limitele AI, să poată formula cereri pentru sarcini uzuale, să știe cum să verifice rezultatele și să recunoască situațiile în care utilizarea acestor instrumente trebuie limitată sau evitată.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-bg-secondary rounded-xl p-8 max-w-3xl mb-10">
+          <h3 class={h3}>AI Literacy și AI Act</h3>
+          <p class="text-text-secondary leading-relaxed mb-4">
+            Articolul 4 din AI Act prevede măsuri pentru sprijinirea dezvoltării competențelor AI ale personalului, în cazul furnizorilor și al organizațiilor care utilizează sisteme AI în sensul regulamentului. Un training adaptat activității angajaților poate face parte din aceste măsuri. Participarea la un training sau obținerea unui certificat nu garantează, în sine, conformitatea companiei cu AI Act.
+          </p>
+          <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4" target="_blank" rel="noopener noreferrer" class="text-sm text-primary-light hover:text-primary underline underline-offset-2">Articolul 4 - AI Act Service Desk (Comisia Europeană)</a>
+        </div>
+
+        <a href="?training=ai_literacy#oferta" class={cta} data-training-cta="ai_literacy" data-source="alfabetizare-ai">Cere o ofertă pentru alfabetizare AI</a>
+      </div>
+    </section>
+
+    <!-- PROGRAM B: AI SI AUTOMATIZARI IN MARKETING -->
+    <section id="ai-marketing" class="py-20 md:py-24 bg-bg-secondary scroll-mt-16">
+      <div id="continut" class="max-w-6xl mx-auto px-6 scroll-mt-16">
+        <p class="text-accent-blue text-sm font-semibold uppercase tracking-widest mb-3">Programul 2</p>
+        <h2 class={`${h2} mb-6`}>AI și automatizări în marketing și vânzări</h2>
+        <p class="text-lg text-text-secondary leading-relaxed max-w-3xl mb-12">
+          Pentru echipele de marketing și vânzări care vor să folosească AI mai eficient în activitățile curente și să identifice procesele în care automatizările pot fi utile. Lucrăm cu exemple din activitatea companiei, stabilite înainte de training.
+        </p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {marketingTopics.map(t => (
+            <div class="bg-white rounded-xl p-7">
               <h3 class="text-lg font-semibold text-accent-blue mb-3 leading-snug">{t.title}</h3>
               <p class="text-text-secondary leading-relaxed">{t.body}</p>
             </div>
@@ -134,14 +237,21 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
             <p class="text-blue-100 leading-relaxed">Un tur al tuturor tool-urilor apărute luna aceasta. Tool-urile se schimbă; procesele echipei tale rămân.</p>
           </div>
         </div>
+        <div class="bg-white rounded-xl border border-border p-8 max-w-3xl mb-10">
+          <h3 class={h3}>Ce rămâne în echipă după training</h3>
+          <ul class="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed marker:text-accent-blue">
+            {marketingOutcomes.map(o => <li>{o}</li>)}
+          </ul>
+        </div>
+        <a href="?training=ai_marketing#oferta" class={cta} data-training-cta="ai_marketing" data-source="ai-marketing">Cere o ofertă pentru AI în marketing și vânzări</a>
       </div>
     </section>
 
-    <!-- CUM LUCREZ -->
-    <section id="cum-lucrez" class="py-20 md:py-24 bg-bg-secondary scroll-mt-16">
+    <!-- ORGANIZARE -->
+    <section id="cum-lucrez" class="py-20 md:py-24 bg-white scroll-mt-16">
       <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-start">
         <div>
-          <h2 class={`${h2} mb-8`}>Cum lucrez cu echipa ta</h2>
+          <h2 class={`${h2} mb-8`}>Cum stabilim programul de training</h2>
           <ol class="space-y-6">
             {steps.map((s, i) => (
               <li class="flex gap-5">
@@ -151,49 +261,79 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
             ))}
           </ol>
         </div>
-        <div class="bg-white rounded-xl border border-border p-8">
-          <h3 class="text-xl font-semibold text-primary mb-5">Ce rămâne în firmă după training</h3>
-          <ul class="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed marker:text-accent-blue">
-            {outcomes.map(o => <li>{o}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRAINER -->
-    <section class="py-20 md:py-24 bg-white">
-      <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-[280px_1fr] gap-10 md:gap-14 items-center">
-        <img src="/ana-dobre-trainer.jpg" alt="Ana Dobre, consultant și trainer, automatizări de marketing și AI" width="733" height="1100" loading="lazy" class="w-60 md:w-full aspect-[4/5] rounded-2xl object-cover object-top" />
-        <div>
-          <p class="text-accent-blue text-sm font-semibold uppercase tracking-widest mb-3">Cine ține trainingul</p>
-          <h2 class={`${h2} mb-6`}>Despre mine</h2>
-          <div class="space-y-5 text-lg text-text-secondary leading-relaxed">
-            <p>
-              Sunt Ana Dobre și lucrez în marketing online de peste 15 ani - mai întâi pe performance (Facebook și Google Ads) și conținut, apoi pe strategie și automatizări de marketing. În ultimii 4 ani am implementat automatizări de marketing și vânzări pentru businessuri cu vânzare consultativă.
+        <div class="space-y-6">
+          <div class="bg-bg-secondary rounded-xl p-8">
+            <h3 class={h3}>Instrumentele folosite în training</h3>
+            <p class="text-text-secondary leading-relaxed">
+              Lucrez în principal cu ChatGPT și Claude. Putem discuta și despre alte instrumente, în funcție de ce folosește compania. Stabilim înainte de training ce conturi și ce funcționalități putem utiliza, ținând cont de regulile interne.
             </p>
-            <p>
-              Sunt formator autorizat și țin cursuri de AI și automatizări în marketing.
+          </div>
+          <div class="bg-bg-secondary rounded-xl p-8">
+            <h3 class={h3}>Materialele trainingului</h3>
+            <p class="text-text-secondary leading-relaxed">
+              Programul și materialele sunt adaptate tematicii stabilite. În funcție de format, acestea pot include exemple de prompturi și exerciții, recomandări de utilizare responsabilă, materiale de recapitulare și certificate de participare (nu sunt certificări autorizate sau cu recunoaștere națională).
             </p>
-            <ul class="list-disc pl-5 space-y-2 marker:text-accent-blue">
-              <li>Certificată de Chartered Institute of Marketing (CIM, UK) pe Strategie și planificare de marketing;</li>
-              <li>Certificată Mailchimp pe Email automation.</li>
-            </ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- TRAINER -->
+    <section class="py-20 md:py-24 bg-bg-secondary">
+      <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-[280px_1fr] gap-10 md:gap-14 items-start">
+        <img src="/ana-dobre-trainer.jpg" alt="Ana Dobre, formator, traininguri AI și automatizări de marketing" width="733" height="1100" loading="lazy" class="w-60 md:w-full aspect-[4/5] rounded-2xl object-cover object-top" />
+        <div>
+          <p class="text-accent-blue text-sm font-semibold uppercase tracking-widest mb-3">Cine ține trainingul</p>
+          <h2 class={`${h2} mb-6`}>Despre mine</h2>
+          <div class="space-y-5 text-lg text-text-secondary leading-relaxed">
+            <p>
+              Sunt Ana Dobre, lucrez în marketing digital din 2009, iar din 2022 mă ocup în special de automatizări de marketing și vânzări. În prezent sunt CMO la <a href="https://companero.ro/" target="_blank" rel="noopener noreferrer" class="text-primary-light hover:text-primary underline underline-offset-2">Companero.ro</a>.
+            </p>
+            <p>
+              Sunt formator autorizat din 2014, când țineam workshopuri de marketing digital pentru colegii din agenția în care lucram și pentru echipa unui client din IT. Am susținut ulterior workshopuri și traininguri de digital marketing și Google Analytics, inclusiv pentru o echipă din retail. În prezent predau AI și automatizări în marketing în colaborare cu Atelierele ILBAH.
+            </p>
+            <p>
+              Folosesc AI zilnic în activitatea profesională, mai ales ChatGPT și Claude, dar și Gemini. Din experiența de lucru cu aceste instrumente a venit și ideea trainingurilor de alfabetizare AI pentru angajați din alte departamente, nu doar din marketing.
+            </p>
+            <p>
+              Am o certificare în strategie și planificare de marketing de la Chartered Institute of Marketing (CIM) și în 2026 m-am certificat ca DPO (Data Protection Officer). Pregătirea în protecția datelor este relevantă și pentru discuțiile despre utilizarea AI la serviciu.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-x-8 gap-y-3 mt-6">
+            <a href="/despre" class={link}>Mai multe despre mine</a>
+            <a href="https://www.linkedin.com/in/anadobreconsultant/" target="_blank" rel="noopener noreferrer" class={link}>Profil LinkedIn</a>
+          </div>
+          <figure class="mt-10 pt-6 border-t border-bg-tertiary">
+            <figcaption class="text-xs font-semibold uppercase tracking-widest text-text-tertiary mb-2">Feedback de la un training SEO</figcaption>
+            <blockquote class="text-sm text-text-secondary leading-relaxed italic">
+              „Am apelat la Ana mulțumită unei recomandări și a reușit în ședințele pe care le-am făcut să învețe întreaga echipă să înțeleagă bazele și să lucreze pe partea de SEO. Ana ne-a învățat «să pescuim» - am făcut un training, ne-a răspuns la toate întrebările, am lucrat exemple practice împreună și am făcut un plan de acțiune. Atitudinea ei pozitivă și pragmatismul ajută foarte mult, așa că aș recomanda-o oricând.”
+            </blockquote>
+            <p class="text-xs text-text-tertiary mt-2">Anda Stan, Owner, TravelShip.ro</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- PRETURI -->
-    <section id="preturi" class="py-20 md:py-24 bg-bg-secondary scroll-mt-16">
+    <section id="preturi" class="py-20 md:py-24 bg-white scroll-mt-16">
       <div class="max-w-6xl mx-auto px-6">
-        <h2 class={`${h2} mb-4`}>Cât costă un training?</h2>
-        <p class="text-lg text-text-secondary leading-relaxed max-w-2xl mb-10">
-          Prețul depinde de numărul de participanți, de durată și de cât de mult adaptăm materialele pe firma ta. Ca reper:
+        <h2 class={`${h2} mb-10`}>Cât costă un training?</h2>
+
+        <div class="bg-bg-secondary rounded-xl p-8 mb-12 max-w-3xl">
+          <h3 class={h3}>Alfabetizare AI pentru companii</h3>
+          <p class="text-text-secondary leading-relaxed">
+            Oferta se stabilește în funcție de numărul participanților, nivelul lor de pregătire, durata trainingului și gradul de adaptare a materialelor la activitatea companiei. După discuția inițială îți trimit o propunere de program și o ofertă.
+          </p>
+        </div>
+
+        <h3 class="text-2xl font-semibold text-primary mb-3">AI și automatizări în marketing și vânzări - prețuri orientative</h3>
+        <p class="text-text-secondary leading-relaxed max-w-2xl mb-8">
+          Prețul depinde de numărul de participanți, de durată și de cât de mult adaptăm materialele pe firma ta. Ca reper, pentru acest program:
         </p>
         <div class="grid md:grid-cols-2 gap-6">
           {prices.map(p => (
-            <div class="bg-white rounded-xl border-t-4 border-accent-blue p-8">
-              <h3 class="text-xl font-semibold text-primary mb-2">{p.title}</h3>
+            <div class="bg-bg-secondary rounded-xl border-t-4 border-accent-blue p-8">
+              <h4 class="text-xl font-semibold text-primary mb-2">{p.title}</h4>
               <p class="text-text-secondary mb-6">{p.body}</p>
               <p class="font-display text-3xl md:text-4xl text-accent-blue">{p.price}</p>
             </div>
@@ -214,6 +354,16 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
         </p>
         <div class="bg-white rounded-xl p-6 md:p-10">
           <form id="training-form" class="space-y-5">
+            <fieldset>
+              <legend class={label}>Ce tip de training te interesează? *</legend>
+              <div class="flex flex-col gap-3 mt-1">
+                {trainingTypes.map((t, i) => (
+                  <label class="flex items-center gap-2.5 text-sm text-text-secondary">
+                    <input type="radio" name="training_type" value={t.value} required={i === 0} class="h-4 w-4 accent-accent-blue" />{t.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <div class="grid sm:grid-cols-2 gap-5">
               <div><label for="t-name" class={label}>Nume și prenume *</label><input id="t-name" name="name" required autocomplete="name" class={input} /></div>
               <div><label for="t-company" class={label}>Compania *</label><input id="t-company" name="companie" required autocomplete="organization" class={input} /></div>
@@ -228,32 +378,35 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
               </div>
             </div>
             <fieldset>
-              <legend class={label}>Ce echipe ar participa?</legend>
-              <div class="flex flex-wrap gap-x-6 gap-y-3">
-                {['Marketing', 'Vânzări', 'Customer service', 'Management', 'Altele'].map(team => (
+              <legend class={label}>Ce departamente ar participa?</legend>
+              <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                {departments.map(team => (
                   <label class="flex items-center gap-2 text-sm text-text-secondary">
                     <input type="checkbox" name="echipe" value={team} class="h-4 w-4 accent-accent-blue" />{team}
                   </label>
                 ))}
               </div>
             </fieldset>
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label for="t-format" class={label}>Format preferat</label>
-                <select id="t-format" name="format" class={input}>
-                  <option>Fizic, la sediul firmei</option><option>Online</option><option>Nu știu încă</option>
-                </select>
-              </div>
-              <div>
-                <label for="t-tools" class={label}>Instrumente AI folosite acum</label>
-                <select id="t-tools" name="instrumente" class={input}>
-                  <option>Google Workspace (Gemini)</option><option>Microsoft 365 (Copilot)</option><option>ChatGPT</option><option>Claude</option><option>Mai multe dintre ele</option><option>Niciunul</option>
-                </select>
-              </div>
-            </div>
             <div>
-              <label for="t-goal" class={label}>Ce vrei să rezolve trainingul? *</label>
-              <textarea id="t-goal" name="obiectiv" required rows="5" class={`${input} resize-y`}></textarea>
+              <label for="t-format" class={label}>Format preferat</label>
+              <select id="t-format" name="format" class={input}>
+                <option>Fizic, la sediul firmei</option><option>Online</option><option>Nu știu încă</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend class={label}>Ce instrumente AI folosiți acum?</legend>
+              <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                {tools.map(tool => (
+                  <label class="flex items-center gap-2 text-sm text-text-secondary">
+                    <input type="checkbox" name="instrumente" value={tool} class="h-4 w-4 accent-accent-blue" />{tool}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <label for="t-goal" class={label}>Ce ai vrea să învețe echipa sau ce situații ai vrea să abordăm în training? *</label>
+              <p id="t-goal-hint" class="text-xs text-text-tertiary mb-2">Te rog să nu incluzi date personale despre participanți sau informații confidențiale.</p>
+              <textarea id="t-goal" name="obiectiv" required rows="5" aria-describedby="t-goal-hint" class={`${input} resize-y`}></textarea>
             </div>
             <p class="text-sm text-text-secondary leading-relaxed">
               Prin trimiterea formularului, confirmi că ai luat la cunoștință <a href="/politica-confidentialitate" class="text-primary-light hover:underline">Politica de confidențialitate</a> și <a href="/termeni-si-conditii" class="text-primary-light hover:underline">Termenii și condițiile</a> site-ului.
@@ -268,7 +421,7 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
             </p>
           </form>
           <p id="training-success" role="status" tabindex="-1" class="hidden text-center text-primary font-medium py-8">
-            Am primit cererea ta. Revin cu un email ca să stabilim discuția de 30 de minute.
+            Am primit cererea ta. Revin cu un email ca să stabilim discuția inițială.
           </p>
         </div>
       </div>
@@ -293,10 +446,36 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
 </Layout>
 
 <script>
+  const ALLOWED_TYPES = ['ai_literacy', 'ai_marketing', 'undecided'];
   const form = document.getElementById('training-form') as HTMLFormElement | null;
   const button = document.getElementById('training-submit') as HTMLButtonElement | null;
   const error = document.getElementById('training-error');
   const success = document.getElementById('training-success');
+
+  const selectType = (type: string | null) => {
+    if (!type || !ALLOWED_TYPES.includes(type)) return;
+    const radio = form?.querySelector<HTMLInputElement>(`input[name="training_type"][value="${type}"]`);
+    if (radio) radio.checked = true;
+  };
+
+  // Preselectare din ?training=... (doar valorile permise)
+  selectType(new URLSearchParams(window.location.search).get('training'));
+
+  // Butoanele din pagină: preselectează programul și duc la formular, fără reîncărcarea paginii
+  document.querySelectorAll<HTMLAnchorElement>('[data-training-cta]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const type = a.dataset.trainingCta || '';
+      (window as any).gtag?.('event', 'training_cta_click', {
+        training_type: type || 'none',
+        source_section: a.dataset.source || '',
+      });
+      if (!type) return;
+      e.preventDefault();
+      selectType(type);
+      history.replaceState(null, '', `?training=${type}#oferta`);
+      document.getElementById('oferta')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -307,18 +486,20 @@ const cta = 'bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 
 
     const data = new FormData(form);
     const echipe = data.getAll('echipe').join(', ');
+    const instrumente = data.getAll('instrumente').join(', ');
+    const trainingType = String(data.get('training_type') || '');
 
     try {
       const res = await fetch('/api/training-request', {
         method: 'POST',
-        body: JSON.stringify({ ...Object.fromEntries(data), echipe }),
+        body: JSON.stringify({ ...Object.fromEntries(data), echipe, instrumente }),
         headers: { 'Content-Type': 'application/json' },
       });
       if (!res.ok) throw new Error(String(res.status));
       form.classList.add('hidden');
       success?.classList.remove('hidden');
       success?.focus();
-      (window as any).gtag?.('event', 'generate_lead', { form_name: 'training' });
+      (window as any).gtag?.('event', 'generate_lead', { form_name: 'training', training_type: trainingType });
       (window as any).fbq?.('track', 'Lead', { content_name: 'lead-training' });
     } catch {
       error?.classList.remove('hidden');

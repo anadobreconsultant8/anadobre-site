@@ -197,7 +197,7 @@ export async function sendReport(data: EmailData) {
     body: JSON.stringify({
       from: 'Ana Dobre <hello@anadobre.com>',
       to: data.email,
-      subject: `Raportul tău de mini-audit — Scor: ${data.scor}/16 (${data.nivel})`,
+      subject: `Raportul tău de mini-audit - Scor: ${data.scor}/16 (${data.nivel})`,
       html,
       headers: {
         'List-Unsubscribe': '<mailto:hello@anadobre.com?subject=Dezabonare>',

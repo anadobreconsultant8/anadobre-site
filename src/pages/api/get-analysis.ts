@@ -26,7 +26,7 @@ PROVOCĂRILE SPECIFICE ALE ACESTUI SEGMENT:
 - Rezistență la schimbare și buget limitat pentru implementare
 
 PRINCIPII DE ANALIZĂ:
-1. Bazează-te STRICT pe răspunsurile date — nu presupune ce nu știi
+1. Bazează-te STRICT pe răspunsurile date - nu presupune ce nu știi
 2. Referă-te la situația concretă descrisă, nu la scenarii generice
 3. Prioritizează recomandările după impact/efort pentru acest segment de piață
 4. Poți cita benchmark-uri consacrate (ex: Drift/InsideSales research despre timp de răspuns, HubSpot State of Marketing, etc.) dar nu inventa statistici
@@ -54,8 +54,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
         q: 'CRM și gestionarea lead-urilor',
         r: raspunsuri[0],
         opts: [
-          'Nu folosesc niciun CRM — lead-urile sunt gestionate în Excel, email sau memorie',
-          'Am un CRM instalat, dar nu este configurat complet — pipeline incomplet, câmpuri nefolosite, date neactualizate',
+          'Nu folosesc niciun CRM - lead-urile sunt gestionate în Excel, email sau memorie',
+          'Am un CRM instalat, dar nu este configurat complet - pipeline incomplet, câmpuri nefolosite, date neactualizate',
           'CRM configurat corect cu pipeline de vânzări, câmpuri custom și date actualizate constant',
         ],
       },
@@ -63,16 +63,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
         q: 'Timp de răspuns la lead-uri noi',
         r: raspunsuri[1],
         opts: [
-          'Peste 24 de ore sau nu știm exact cât durează — nu există un proces definit',
-          'Între 2 și 24 de ore — există intenția de a răspunde rapid, dar fără automatizare',
-          'Sub 2 ore, cu un proces clar — de preferință automatizat sau cu SLA intern respectat',
+          'Peste 24 de ore sau nu știm exact cât durează - nu există un proces definit',
+          'Între 2 și 24 de ore - există intenția de a răspunde rapid, dar fără automatizare',
+          'Sub 2 ore, cu un proces clar - de preferință automatizat sau cu SLA intern respectat',
         ],
       },
       {
         q: 'Secvențe automate de email pentru lead-uri noi',
         r: raspunsuri[2],
         opts: [
-          'Nu avem — fiecare email se trimite manual, de la caz la caz',
+          'Nu avem - fiecare email se trimite manual, de la caz la caz',
           'Avem un singur email automat de bun venit, dar nu există o secvență de nurturing',
           'Avem secvențe complete de nurturing, active și segmentate pe tipuri de lead sau industrie',
         ],
@@ -81,27 +81,27 @@ export const POST: APIRoute = async ({ request, locals }) => {
         q: 'Ce se întâmplă cu lead-urile care nu cumpără imediat',
         r: raspunsuri[3],
         opts: [
-          'Nu avem niciun proces — rămân în baza de date și poate îi contactăm cândva',
+          'Nu avem niciun proces - rămân în baza de date și poate îi contactăm cândva',
           'Îi contactăm ocazional, fără o secvență structurată sau cadență definită',
-          'Avem automatizări de follow-up pe termen mediu și lung — secvențe de nurturing cu durată de 30-90 zile',
+          'Avem automatizări de follow-up pe termen mediu și lung - secvențe de nurturing cu durată de 30-90 zile',
         ],
       },
       {
         q: 'Măsurarea ratei de conversie lead → client',
         r: raspunsuri[4],
         opts: [
-          'Nu o măsurăm — nu știm câți lead-uri devin clienți',
+          'Nu o măsurăm - nu știm câți lead-uri devin clienți',
           'O estimăm aproximativ, fără date exacte din sistem',
-          'O monitorizăm precis în CRM și raportăm lunar — știm rata per etapă și per canal',
+          'O monitorizăm precis în CRM și raportăm lunar - știm rata per etapă și per canal',
         ],
       },
       {
         q: 'Gradul de integrare între platforme (CRM, email, formulare, ads)',
         r: raspunsuri[5],
         opts: [
-          'Fiecare platformă funcționează separat — transferul datelor este manual',
-          'Unele platforme sunt conectate, dar nu toate — există discontinuități în flux',
-          'Avem un sistem complet integrat — lead-urile din ads și formulare ajung automat în CRM și declanșează secvențe de email',
+          'Fiecare platformă funcționează separat - transferul datelor este manual',
+          'Unele platforme sunt conectate, dar nu toate - există discontinuități în flux',
+          'Avem un sistem complet integrat - lead-urile din ads și formulare ajung automat în CRM și declanșează secvențe de email',
         ],
       },
       {
@@ -110,27 +110,27 @@ export const POST: APIRoute = async ({ request, locals }) => {
         opts: [
           'Toate lead-urile ajung în același loc, fără diferențiere pe sursă',
           'Le separăm în sistem, dar nu avem fluxuri de comunicare diferite pe surse',
-          'Avem automatizări diferențiate per sursă — tag-uri, segmentare, secvențe adaptate contextului de intrare',
+          'Avem automatizări diferențiate per sursă - tag-uri, segmentare, secvențe adaptate contextului de intrare',
         ],
       },
       {
         q: 'Frecvența de revizuire și optimizare a automatizărilor',
         r: raspunsuri[7],
         opts: [
-          'Nu le-am mai atins de când au fost setate — funcționează (sau nu) singure',
+          'Nu le-am mai atins de când au fost setate - funcționează (sau nu) singure',
           'Le ajustăm ocazional, când apare o problemă vizibilă',
-          'Le analizăm și optimizăm lunar pe baza datelor — rate de deschidere, conversie, drop-off',
+          'Le analizăm și optimizăm lunar pe baza datelor - rate de deschidere, conversie, drop-off',
         ],
       },
     ];
 
     const answersText = questionContext.map((item, i) =>
-      `Q${i + 1} — ${item.q}:\nRăspuns ales: "${item.opts[item.r]}" (${item.r}/2 puncte)`
+      `Q${i + 1} - ${item.q}:\nRăspuns ales: "${item.opts[item.r]}" (${item.r}/2 puncte)`
     ).join('\n\n');
 
     const userPrompt = `Analizează acest audit de maturitate în automatizări completat de un antreprenor/manager dintr-un business B2B românesc.
 
-SCOR TOTAL: ${scor}/16 puncte — Nivel: ${nivel}
+SCOR TOTAL: ${scor}/16 puncte - Nivel: ${nivel}
 
 RĂSPUNSURI DETALIATE:
 ${answersText}

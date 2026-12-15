@@ -31,8 +31,8 @@ const blogPosts = [
 ];
 ---
 <Layout
-  title="Ana Dobre - Automatizări Marketing & Vânzări pentru Companii în Creștere"
-  description="Construiesc și optimizez sisteme automatizate de marketing și vânzări. Audit, implementare și optimizare continuă pentru companii cu CRM și 50+ lead-uri lunar."
+  title="Ana Dobre - Marketing, automatizări și traininguri AI"
+  description="Consultanță în strategie și automatizări de marketing și vânzări. Traininguri de alfabetizare AI pentru angajați și de AI în marketing."
 >
   <Navbar />
 
@@ -44,42 +44,80 @@ const blogPosts = [
 
     <div class="relative max-w-4xl mx-auto px-6 text-center" style="position:relative;z-index:1;">
       <div class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-6" style="color:#7eb8f7;border:1px solid rgba(126,184,247,0.3);background:transparent;">
-        Automatizări marketing &amp; vânzări
+        Ana Dobre · Marketing, automatizări și AI
       </div>
       <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" style="color:white;">
-        Sistemul tău de marketing generează lead-uri.<br />
-        <span style="color:#4d9ef7;">Dar câte devin clienți?</span>
+        Strategie și automatizări de marketing.<br />
+        <span style="color:#4d9ef7;">Traininguri AI pentru companii.</span>
       </h1>
       <p class="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto" style="color:rgba(255,255,255,0.78);">
-        Construiesc și optimizez sisteme automatizate de marketing și vânzări pentru companii care au CRM, generează 50+ lead-uri lunar, și vor ca procesele lor să producă mai mulți clienți din același efort.
+        Lucrez în marketing digital din 2009, ca manager și consultant, iar în prezent sunt CMO la Companero.ro. Ofer consultanță în automatizarea proceselor de marketing și vânzări și traininguri pentru echipele care vor să învețe cum pot folosi AI în activitatea lor.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <a href="/mini-audit" class="font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-px hover:shadow-xl text-base" style="background:#E8593C;color:white;" onmouseover="this.style.background='#D04A2E'" onmouseout="this.style.background='#E8593C'">
-          Evaluează-ți sistemul →
+        <a href="/servicii" class="font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-px hover:shadow-xl text-base" style="background:#E8593C;color:white;" onmouseover="this.style.background='#D04A2E'" onmouseout="this.style.background='#E8593C'">
+          Consultanță în automatizări →
         </a>
-        <a href="/servicii#formular" class="font-semibold px-8 py-4 rounded-lg transition-all text-base" style="background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.55);" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='transparent'">
-          Programează o discuție
+        <a href="/traininguri-companii" class="font-semibold px-8 py-4 rounded-lg transition-all text-base" style="background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.55);" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='transparent'">
+          Traininguri AI pentru companii →
         </a>
       </div>
-      <!-- Tool badges -->
-      <div class="mt-12">
-        <p class="text-xs uppercase tracking-widest mb-4" style="color:rgba(255,255,255,0.4);">Sisteme construite cu:</p>
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          {['ActiveCampaign', 'n8n', 'Zapier', 'Mailchimp'].map(tool => (
-            <span class="text-sm font-semibold px-4 py-2 rounded-lg" style="color:#7eb8f7;border:1px solid rgba(126,184,247,0.25);background:rgba(126,184,247,0.06);">{tool}</span>
-          ))}
+    </div>
+  </section>
+
+  <!-- CUM PUTEM LUCRA IMPREUNA -->
+  <section class="py-20 md:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="font-display text-3xl md:text-4xl font-semibold text-primary text-center mb-12">
+        Cum putem lucra împreună
+      </h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-bg-secondary border border-border rounded-xl p-8 flex flex-col">
+          <h3 class="font-sans text-xl font-semibold text-primary mb-4 leading-snug">Strategie și automatizări de marketing și vânzări</h3>
+          <p class="text-text-secondary leading-relaxed mb-6 flex-1">
+            Lucrez cu firme B2B și B2C în care vânzarea presupune consultanță și ofertare. Analizez ce se întâmplă cu lead-urile după ce au fost generate, identific etapele în care se pierd oportunități și construiesc fluxuri de automatizare adaptate proceselor companiei.
+          </p>
+          <a href="/servicii" class="font-semibold text-primary-light hover:text-primary underline underline-offset-4 transition-colors">Vezi serviciile de consultanță →</a>
+        </div>
+        <div class="bg-bg-secondary border border-border rounded-xl p-8 flex flex-col">
+          <h3 class="font-sans text-xl font-semibold text-primary mb-4 leading-snug">Traininguri AI pentru companii</h3>
+          <p class="text-text-secondary leading-relaxed mb-6 flex-1">
+            Propun traininguri de alfabetizare AI pentru angajați și manageri, dar și traininguri de AI și automatizări pentru echipele de marketing și vânzări. Pornim de la nivelul participanților și de la activitățile pe care le desfășoară la serviciu, cu atenție la verificarea rezultatelor și la protecția informațiilor.
+          </p>
+          <a href="/traininguri-companii" class="font-semibold text-primary-light hover:text-primary underline underline-offset-4 transition-colors">Vezi programele de training →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEMA -->
-
-  <section class="py-20 md:py-24 bg-bg-secondary">
+  <!-- CONSULTANTA: introducere + PROBLEMA -->
+  <section id="consultanta" class="py-20 md:py-24 bg-bg-secondary scroll-mt-16">
     <div class="max-w-6xl mx-auto px-6">
-      <h2 class="font-display text-3xl md:text-4xl font-semibold text-primary text-center mb-12">
+      <div class="text-center mb-16">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">Consultanță în automatizarea marketingului și vânzărilor</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold text-primary max-w-3xl mx-auto leading-tight mb-6">
+          Sistemul tău de marketing generează lead-uri. Dar câte devin clienți?
+        </h2>
+        <p class="text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto mb-8">
+          Construiesc și optimizez sisteme automatizate de marketing și vânzări pentru companii care au CRM, generează 50+ lead-uri lunar, și vor ca procesele lor să producă mai mulți clienți din același efort.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+          <a href="/mini-audit" class="bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-px hover:shadow-lg">
+            Evaluează-ți sistemul →
+          </a>
+          <a href="/servicii#formular" class="border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold px-8 py-4 rounded-lg transition-all">
+            Programează o discuție
+          </a>
+        </div>
+        <p class="text-xs uppercase tracking-widest text-text-tertiary mb-4">Sisteme construite cu:</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          {['ActiveCampaign', 'n8n', 'Zapier', 'Mailchimp'].map(tool => (
+            <span class="text-sm font-semibold px-4 py-2 rounded-lg text-primary-light bg-white border border-border">{tool}</span>
+          ))}
+        </div>
+      </div>
+      <h3 class="font-display text-2xl md:text-3xl font-semibold text-primary text-center mb-12">
         Recunoști situația?
-      </h2>
+      </h3>
       <div class="grid md:grid-cols-3 gap-8">
         {[
           {
@@ -183,6 +221,25 @@ const blogPosts = [
         <a href="/servicii" class="bg-accent hover:bg-accent-hover text-white font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-px hover:shadow-lg inline-block">
           Vezi detalii și prețuri →
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESPRE MINE -->
+  <section class="py-20 md:py-24 bg-white border-b border-border">
+    <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-[260px_1fr] gap-10 md:gap-14 items-center">
+      <img src="/ana-dobre-new.jpg" alt="Ana Dobre" loading="lazy" class="w-56 md:w-full rounded-2xl object-cover object-top" />
+      <div>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold text-primary mb-6">Despre mine</h2>
+        <div class="space-y-5 text-lg text-text-secondary leading-relaxed">
+          <p>
+            Lucrez în marketing digital din 2009, iar din 2022 mă ocup în special de automatizarea proceselor de marketing și vânzări. Sunt CMO la <a href="https://companero.ro/" target="_blank" rel="noopener noreferrer" class="text-primary-light hover:text-primary underline underline-offset-2">Companero.ro</a>, unde lucrez cu date despre companii și cu aplicațiile lor în marketing și prospectare B2B.
+          </p>
+          <p>
+            Sunt formator autorizat din 2014. Am susținut workshopuri și traininguri de digital marketing, iar în prezent predau AI și automatizări în marketing în colaborare cu Atelierele ILBAH. Folosesc AI zilnic în activitatea profesională și dezvolt traininguri prin care angajații din diverse departamente să înțeleagă mai bine cum pot utiliza aceste instrumente.
+          </p>
+        </div>
+        <a href="/despre" class="inline-block mt-6 font-semibold text-primary-light hover:text-primary underline underline-offset-4 transition-colors">Mai multe despre experiența mea →</a>
       </div>
     </div>
   </section>

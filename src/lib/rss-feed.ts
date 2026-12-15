@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: 'Blog Ana Dobre — Marketing digital, automatizări și AI',
+    title: 'Blog Ana Dobre - Marketing digital, automatizări și AI',
     description:
       'Articole practice despre strategie de marketing digital, automatizări, AI și creșterea afacerilor online.',
     site: context.site!,
